@@ -3,8 +3,6 @@ import type { SearchVertical } from "@/lib/amcmep/types";
 
 import { SearchExperience } from "./search-experience";
 
-export const runtime = "edge";
-
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };

@@ -5,8 +5,6 @@ import type { SearchVertical } from "@/lib/amcmep/types";
 
 import { SearchExperience } from "../../search-experience";
 
-export const runtime = "edge";
-
 const serviceVerticals: Record<string, SearchVertical | undefined> = {
   search: "web",
   images: "images",

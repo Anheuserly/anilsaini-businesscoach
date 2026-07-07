@@ -4,8 +4,6 @@ import { NextResponse } from "next/server";
 import { appwriteConfig } from "@/lib/appwrite/config";
 import { createAdminAppwriteServices } from "@/lib/appwrite/server";
 
-export const runtime = "edge";
-
 const SERVICE_TYPES = new Set([
   "Fire Fighting Systems",
   "Plumbing Services",

@@ -4,8 +4,6 @@ import { NextResponse } from "next/server";
 import { appwriteConfig } from "@/lib/appwrite/config";
 import { createAdminAppwriteServices } from "@/lib/appwrite/server";
 
-export const runtime = "edge";
-
 type GenericDocument = Models.Document & Record<string, unknown>;
 
 function readString(value: unknown) {

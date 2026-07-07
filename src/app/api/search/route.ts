@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import { searchDocuments } from "@/lib/amcmep/search";
 import type { SearchVertical } from "@/lib/amcmep/types";
 
-export const runtime = "edge";
-
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get("q")?.trim() ?? "";

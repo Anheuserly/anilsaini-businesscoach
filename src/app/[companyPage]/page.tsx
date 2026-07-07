@@ -2,8 +2,6 @@ import { notFound } from "next/navigation";
 
 import { SearchExperience } from "../search-experience";
 
-export const runtime = "edge";
-
 const companyPages = new Set([
   "know",
   "contact",
