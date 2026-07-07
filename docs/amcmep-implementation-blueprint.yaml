@@ -1,0 +1,555 @@
+blueprint:
+  name: AMCMEP Implementation Blueprint
+  version: 1.0.0
+  date: 2026-05-24
+  purpose: >
+    Professional implementation guide for rebranding the existing Xeqra/Xerqa-style
+    search platform into AMCMEP, adding business discovery, marketplace search,
+    Domain Connect, Appwrite collections, and Cloudflare subdomain planning.
+
+brand:
+  public_name: AMC MEP 24x7
+  primary_domain: amcmep.in
+  business_owner_project_name: SHREE GANESH ENTERPRIESES
+  public_positioning: Smart search engine for businesses, services, products, and marketplace discovery.
+  old_names_to_replace:
+    - Xeqra
+    - xeqra
+    - XERQA
+    - Xerqa
+    - xerqa
+    - xeqra.com
+    - xerqa.com
+  replacement_rules:
+    product_name: AMC MEP 24x7
+    public_domain_text: amcmep.in
+    public_search_brand: AMC MEP 24x7 Search
+    business_platform: AMC MEP 24x7 Business
+    marketplace_platform: AMC MEP 24x7 Marketplace
+    provider_platform: AMC MEP 24x7 Partner Hub
+    domain_connect_feature: AMC MEP 24x7 Domain Connect
+
+non_negotiable_product_rules:
+  homepage:
+    must_be: search_engine_homepage
+    must_not_be:
+      - long_landing_page
+      - marketing_website
+      - heavy_feature_grid_first_view
+      - dashboard_first_view
+    first_viewport_must_include:
+      - AMC_MEP_24x7_or_amcmep_in_branding
+      - one_primary_search_bar
+      - search_mode_selector
+      - suggested_search_chips
+      - voice_search_button
+      - visual_search_button
+      - app_launcher_button
+      - sign_in_button
+    left_sidebar:
+      keep_existing_services: true
+      behavior: available_but_secondary_to_search
+  implementation:
+    preserve_existing_features: true
+    keep_existing_functions_where_possible: true
+    avoid_unrelated_refactors: true
+    update_public_copy_only_where_needed: true
+
+platform_surfaces:
+  public_search:
+    name: AMC MEP 24x7
+    url: https://amcmep.in
+    purpose: Main user-facing search engine homepage and results.
+  business_console:
+    name: AMC MEP 24x7 Business
+    url: https://business.amcmep.in
+    purpose: Business listing, website link, leads, marketplace presence, and Domain Connect management.
+  provider_console:
+    name: AMC MEP 24x7 Partner Hub
+    url: https://provider.amcmep.in
+    purpose: Partner workspace for people or vendors attached to an administrator business to manage assigned catalogs, offers, and enquiries.
+  marketplace:
+    name: AMC MEP 24x7 Marketplace
+    url: https://marketplace.amcmep.in
+    purpose: Public products, services, partner-managed business catalogs, offers, and category search.
+  domain_connect:
+    name: AMC MEP 24x7 Domain Connect
+    url: https://connect.amcmep.in
+    purpose: Custom domain/subdomain verification, DNS instructions, SSL status, and routing.
+  admin:
+    name: AMCMEP Admin
+    url: https://admin.amcmep.in
+    purpose: Internal administration, approvals, moderation, configuration, and platform operations.
+
+search_homepage_design:
+  title_or_logo: AMC MEP 24x7
+  optional_domain_label: amcmep.in
+  placeholder_options:
+    - What are you looking for?
+    - Search businesses, products, services, and more
+    - Find businesses, marketplace items, websites, and answers
+  primary_modes:
+    - id: all
+      label: All
+      description: Blended search across web, businesses, marketplace, and services.
+    - id: businesses
+      label: Businesses
+      description: Search registered business profiles, websites, categories, and locations.
+    - id: marketplace
+      label: Marketplace
+      description: Search providers, products, services, suppliers, and offers.
+    - id: products
+      label: Products
+      description: Product-focused marketplace results.
+    - id: services
+      label: Services
+      description: Service provider and business-service results.
+  secondary_tabs:
+    - images
+    - videos
+    - news
+    - maps
+    - shopping
+    - ai
+    - more
+  suggested_search_chips:
+    public_homepage:
+      - Find electrical contractors near me
+      - Search local businesses
+      - Industrial suppliers
+      - Building materials marketplace
+      - Website design providers
+      - Business registration services
+      - Plumbing services near me
+      - Solar installation companies
+    businesses_mode:
+      - Verified businesses near me
+      - Manufacturers in my city
+      - Service providers with website
+      - Shops open today
+      - Business by category
+    marketplace_mode:
+      - Latest products
+      - Suppliers near me
+      - Request a quote
+      - Compare providers
+      - Wholesale items
+  result_types:
+    - organic_web_result
+    - business_listing_result
+    - provider_result
+    - marketplace_item_result
+    - AI_overview
+    - knowledge_panel
+    - local_map_pack
+
+subdomains:
+  dns_strategy:
+    default_record_type: CNAME
+    default_target_placeholder: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    custom_domain_target: cname.amcmep.in
+    cloudflare_proxy:
+      public_web_apps: true
+      api_or_verification_records: depends_on_hosting_and_ssl_provider
+  core:
+    - host: amcmep.in
+      record_type: A_OR_ALIAS
+      target: SET_ROOT_HOSTING_TARGET
+      purpose: Root public search engine.
+      priority: high
+    - host: www.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Canonical www entry.
+      priority: high
+    - host: search.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Dedicated search route.
+      priority: high
+    - host: businesses.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Public business directory and business search.
+      priority: high
+    - host: marketplace.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Public marketplace.
+      priority: high
+    - host: business.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Business owner dashboard.
+      priority: high
+    - host: provider.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Provider and vendor dashboard.
+      priority: high
+    - host: admin.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Internal admin dashboard.
+      priority: high
+    - host: accounts.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: Sign in, user profiles, auth, and preferences.
+      priority: high
+    - host: connect.amcmep.in
+      record_type: CNAME
+      target: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+      purpose: AMCMEP Domain Connect setup and verification.
+      priority: high
+    - host: cname.amcmep.in
+      record_type: CNAME
+      target: SET_CUSTOM_DOMAIN_ROUTING_TARGET
+      purpose: DNS target that customer domains point to.
+      priority: high
+    - host: api.amcmep.in
+      record_type: CNAME
+      target: SET_API_HOSTING_TARGET
+      purpose: API gateway.
+      priority: high
+  search_and_discovery:
+    - images.amcmep.in
+    - videos.amcmep.in
+    - news.amcmep.in
+    - maps.amcmep.in
+    - shopping.amcmep.in
+  ai_and_knowledge:
+    - ai.amcmep.in
+    - translate.amcmep.in
+    - scholar.amcmep.in
+    - finance.amcmep.in
+    - weather.amcmep.in
+  productivity:
+    - mail.amcmep.in
+    - drive.amcmep.in
+    - docs.amcmep.in
+    - sheets.amcmep.in
+    - slides.amcmep.in
+    - calendar.amcmep.in
+    - keep.amcmep.in
+  developer_and_operations:
+    - cloud.amcmep.in
+    - developers.amcmep.in
+    - studio.amcmep.in
+    - analytics.amcmep.in
+    - status.amcmep.in
+    - support.amcmep.in
+
+domain_connect:
+  feature_name: AMCMEP Domain Connect
+  setup_subdomain: connect.amcmep.in
+  customer_dns_target: cname.amcmep.in
+  supported_connection_types:
+    - existing_website_link
+    - amcmep_profile_page
+    - amcmep_subdomain
+    - custom_subdomain
+    - custom_root_domain
+  customer_flow:
+    - user_signs_in_to_AMCMEP_Business
+    - user_selects_Domain_Connect
+    - user_enters_domain_or_subdomain
+    - system_generates_unique_verification_token
+    - system_displays_DNS_records_to_add
+    - user_adds_records_in_domain_DNS_settings
+    - user_clicks_Verify_Domain
+    - system_checks_TXT_verification_record
+    - system_checks_CNAME_A_OR_ALIAS_routing_record
+    - system_provisions_or_confirms_SSL
+    - system_marks_domain_active
+    - search_results_and_business_profile_show_connected_domain
+  dns_records_to_show_for_www_or_subdomain:
+    verification:
+      type: TXT
+      name: _amcmep-verify
+      value_template: amcmep-site-verification={{verificationToken}}
+    routing:
+      type: CNAME
+      name_examples:
+        - www
+        - store
+        - app
+      value: cname.amcmep.in
+  dns_records_to_show_for_root_domain:
+    verification:
+      type: TXT
+      name: _amcmep-verify
+      value_template: amcmep-site-verification={{verificationToken}}
+    routing_options:
+      - type: ALIAS
+        name: "@"
+        value: cname.amcmep.in
+        note: Use if DNS provider supports ALIAS or ANAME.
+      - type: ANAME
+        name: "@"
+        value: cname.amcmep.in
+        note: Use if DNS provider supports ANAME.
+      - type: A
+        name: "@"
+        value: SET_PLATFORM_IP_ADDRESS
+        note: Use only when AMCMEP hosting provides fixed IP addresses.
+  validation_rules:
+    - domain_must_not_be_claimed_by_another_account
+    - domain_must_have_matching_TXT_token
+    - CNAME_or_ALIAS_must_point_to_AMCMEP_target
+    - business_or_provider_must_own_the_listing
+    - reserved_AMCMEP_subdomains_cannot_be_claimed_by_customers
+    - suspended_accounts_must_stop_routing
+    - HTTPS_must_be_active_before_public_launch
+  reserved_subdomains:
+    - www
+    - search
+    - businesses
+    - marketplace
+    - business
+    - provider
+    - admin
+    - accounts
+    - connect
+    - cname
+    - api
+    - ai
+    - mail
+    - drive
+    - docs
+    - sheets
+    - slides
+    - calendar
+    - keep
+    - cloud
+    - developers
+    - studio
+    - analytics
+    - status
+    - support
+
+appwrite:
+  endpoint: https://fra.cloud.appwrite.io/v1
+  project_id: 680b2b830035595d7746
+  project_name: SHREE GANESH ENTERPRIESES
+  database_id: 680b2cfb002805548743
+  existing_collections:
+    administrators:
+      id: 681c97fa003d57ddf43d
+      role: business_owners_and_business_profiles
+      public_search_use: business_results
+    providers:
+      id: 680b308e002ef25fd54b
+      role: partners_attached_to_administrator_businesses
+      public_search_use: partner_managed_marketplace_results_linked_to_business_profiles
+      relationship_rule: provider_records_should_reference_or_resolve_to_an_administrator_business
+    clients:
+      id: 680b30be0039f9a1d03e
+      role: normal_users_and_search_customers
+      public_search_use: personalization_later
+  required_new_collections:
+    business_domains:
+      purpose: Store AMCMEP Domain Connect records.
+      suggested_id: business_domains
+      permissions: business_owner_read_write_admin_full
+      fields:
+        - name: businessId
+          type: string
+          required: true
+          size: 64
+        - name: ownerUserId
+          type: string
+          required: true
+          size: 64
+        - name: domain
+          type: string
+          required: true
+          size: 255
+        - name: hostname
+          type: string
+          required: true
+          size: 255
+        - name: connectionType
+          type: enum
+          required: true
+          values: [website_link, amcmep_profile, amcmep_subdomain, custom_subdomain, custom_root_domain]
+        - name: status
+          type: enum
+          required: true
+          values: [pending, verifying, active, failed, suspended]
+        - name: verificationToken
+          type: string
+          required: true
+          size: 128
+        - name: dnsTarget
+          type: string
+          required: false
+          size: 255
+        - name: sslStatus
+          type: enum
+          required: true
+          values: [not_required, pending, active, failed]
+        - name: verifiedAt
+          type: datetime
+          required: false
+        - name: lastCheckedAt
+          type: datetime
+          required: false
+      indexes:
+        - key_domain_unique
+        - key_hostname_unique
+        - key_businessId
+        - key_ownerUserId
+        - key_status
+    search_suggestions:
+      purpose: Suggested chips below the search bar and autocomplete seed data.
+      suggested_id: search_suggestions
+      fields:
+        - name: label
+          type: string
+          required: true
+          size: 160
+        - name: mode
+          type: enum
+          required: true
+          values: [all, businesses, marketplace, products, services, images, videos, news, maps]
+        - name: weight
+          type: integer
+          required: true
+        - name: active
+          type: boolean
+          required: true
+      indexes:
+        - key_mode
+        - key_active
+        - key_weight_desc
+    marketplace_items:
+      purpose: Products, services, offers, and catalog entries searchable in AMCMEP Marketplace.
+      suggested_id: marketplace_items
+      fields:
+        - name: providerId
+          type: string
+          required: true
+          size: 64
+        - name: businessId
+          type: string
+          required: false
+          size: 64
+        - name: title
+          type: string
+          required: true
+          size: 180
+        - name: category
+          type: string
+          required: true
+          size: 120
+        - name: description
+          type: string
+          required: true
+          size: 2000
+        - name: location
+          type: string
+          required: false
+          size: 160
+        - name: websiteUrl
+          type: url
+          required: false
+        - name: status
+          type: enum
+          required: true
+          values: [draft, active, paused, rejected]
+        - name: rankScore
+          type: float
+          required: true
+      indexes:
+        - fulltext_title_description
+        - key_providerId
+        - key_businessId
+        - key_category
+        - key_status
+        - key_rankScore_desc
+
+cloudflare_setup:
+  zone: amcmep.in
+  current_state: user_is_logged_in_to_cloudflare
+  before_creating_records:
+    - confirm_hosting_target_for_Next_js_app
+    - confirm_whether_root_domain_uses_A_records_ALIAS_or_CNAME_flattening
+    - confirm_SSL_mode_full_or_full_strict
+    - confirm_whether_proxy_or_DNS_only_is_required_by_host
+  records_to_create_after_target_is_known:
+    - host: www
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: search
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: businesses
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: marketplace
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: business
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: provider
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: admin
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: accounts
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: connect
+      type: CNAME
+      value: SET_HOSTING_TARGET_AFTER_DEPLOYMENT
+    - host: cname
+      type: CNAME
+      value: SET_CUSTOM_DOMAIN_ROUTING_TARGET
+    - host: api
+      type: CNAME
+      value: SET_API_HOSTING_TARGET
+
+code_implementation_steps:
+  phase_1_brand_and_config:
+    - read_relevant_Next_docs_before_code_changes
+    - replace_public_Xeqra_Xerqa_copy_with_AMCMEP
+    - update_metadata_title_and_description
+    - update_fallback_domains_to_amcmep_in
+    - update_local_storage_keys_from_xeqra_to_amcmep
+    - update_Appwrite_defaults_to_given_project_database_and_collection_ids
+  phase_2_homepage_search_modes:
+    - add_All_Businesses_Marketplace_Products_Services_modes
+    - add_professional_suggested_search_chips_below_search_bar
+    - keep_left_sidebar_services_available
+    - avoid_long_page_sections
+  phase_3_search_results:
+    - add_business_result_card_shape
+    - add_provider_and_marketplace_result_card_shape
+    - show_connected_website_links
+    - keep_AI_overview_and_organic_results
+  phase_4_domain_connect:
+    - add_Domain_Connect_service_entry
+    - add_domain_connection_data_model
+    - add_DNS_instruction_UI
+    - add_verify_domain_server_route_later
+  phase_5_cloudflare_and_appwrite:
+    - create_or_confirm_Appwrite_collections
+    - create_Cloudflare_records_after_hosting_target_is_known
+    - verify_all_core_subdomains_resolve
+
+acceptance_criteria:
+  product:
+    - homepage_is_search_engine_style
+    - no_public_Xeqra_or_Xerqa_branding_remains
+    - AMCMEP_Business_Marketplace_Provider_Hub_and_Domain_Connect_names_are_consistent
+    - suggested_search_chips_exist_below_search_bar
+    - side_nav_services_remain_available
+  technical:
+    - Appwrite_config_uses_given_project_database_and_collection_ids
+    - YAML_blueprint_documents_subdomain_and_DNS_plan
+    - lint_passes
+    - build_passes
+    - local_homepage_checked_after_changes

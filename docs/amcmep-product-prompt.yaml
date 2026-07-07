@@ -1,0 +1,349 @@
+project:
+  name: AMC MEP 24x7
+  primary_domain: amcmep.in
+  legal_or_owner_project_name: SHREE GANESH ENTERPRIESES
+  version: 1.0.0
+  product_type: smart_search_engine_business_marketplace_and_internet_ecosystem
+  build_target: Next.js App Router web application
+  public_positioning: search_first_gateway_for_businesses_services_products_and_web_results
+  status: active_development
+
+core_instruction:
+  preserve_existing_functionality: true
+  primary_change: rebrand_from_xeqra_or_xerqa_to_amcmep
+  public_branding:
+    canonical_name: AMC MEP 24x7
+    canonical_domain: amcmep.in
+    forbidden_public_names:
+      - Xeqra
+      - Xerqa
+      - xeqra.com
+      - xerqa.com
+  first_screen_rule:
+    must_be: compact_search_engine_homepage
+    must_not_be:
+      - long_landing_page
+      - generic_marketing_website
+      - feature_wall_on_first_viewport
+      - admin_dashboard_as_homepage
+  user_prompt_intent: users_should_immediately_understand_they_can_search_for_what_they_are_looking_for
+
+public_ui_rules:
+  homepage_first_impression:
+    required:
+      - centered_AMC_MEP_24x7_or_amcmep_in_brand
+      - single_primary_search_box
+      - search_placeholder_like_what_are_you_looking_for
+      - compact_search_mode_selector
+      - voice_search_icon
+      - visual_search_icon
+      - app_launcher_icon
+      - sign_in_action
+      - left_service_sidebar_available_but_not_dominating
+    search_modes:
+      - label: Search
+        intent: general_web_and_platform_search
+      - label: Businesses
+        intent: find_registered_businesses_administrators_services_and_websites
+      - label: Marketplace
+        intent: find_products_services_offers_and_partner_managed_business_listings
+    avoid:
+      - long_hero_sections
+      - large_marketing_cards
+      - public_database_provider_names
+      - technical_schema_language_on_public_pages
+      - overwhelming_users_with_all_services_before_search
+  results_page:
+    required:
+      - compact_top_search_bar_with_current_query
+      - tabs_for_all_businesses_marketplace_images_videos_news_maps_shopping_more
+      - AI_overview_when_supported
+      - organic_results_list
+      - business_or_marketplace_result_cards_when_relevant
+      - knowledge_panel_or_business_panel_on_desktop
+      - related_searches
+      - source_and_latency_metadata_using_public_labels
+    behavior:
+      - keep_organic_results_visible_even_when_AI_summary_exists
+      - prioritize_exact_business_name_matches
+      - show_linked_business_website_when_available
+      - support_category_location_and_service_queries
+      - preserve_single_light_design_across_navigation
+
+appwrite_environment:
+  endpoint: https://fra.cloud.appwrite.io/v1
+  project_id: 680b2b830035595d7746
+  project_name: SHREE GANESH ENTERPRIESES
+  database_id: 680b2cfb002805548743
+  collections:
+    administrators:
+      id: 681c97fa003d57ddf43d
+      meaning: business_owners_listed_businesses_and_administrative_business_profiles
+      public_role: businesses_that_can_appear_in_search_and_marketplace
+    providers:
+      id: 680b308e002ef25fd54b
+      meaning: partners_who_work_under_or_with_administrator_businesses
+      public_role: partner_managed_marketplace_and_service_results_linked_to_business_profiles
+      relationship_rule: provider_records_must_link_back_to_an_administrator_business
+    clients:
+      id: 680b30be0039f9a1d03e
+      meaning: normal_users_searching_for_products_services_businesses_or_information
+      public_role: search_users_and_marketplace_customers
+
+audiences:
+  clients:
+    description: normal_users_who_search_for_something
+    primary_needs:
+      - find_businesses
+      - find_products
+      - find_services
+      - compare_businesses_and_partner_managed_services
+      - open_business_websites
+      - contact_or_enquire_when_available
+  administrators:
+    description: business_owners_or_business_accounts
+    primary_needs:
+      - manage_business_listing
+      - appear_in_search_results
+      - link_website_or_subdomain
+      - manage_marketplace_presence
+      - view_leads_and_analytics
+  providers:
+    description: partners_team_members_vendors_or_service_people_attached_to_an_administrator_business
+    primary_needs:
+      - support_the_administrator_business
+      - manage_assigned_products_or_services
+      - receive_enquiries
+      - manage_catalog
+      - participate_in_marketplace_search_through_the_linked_business
+      - build_trust_under_the_business_profile
+
+subdomains:
+  public_search_and_discovery:
+    - subdomain: www.amcmep.in
+      purpose: canonical_public_entry
+      priority: high
+    - subdomain: search.amcmep.in
+      purpose: dedicated_search_results_and_web_search
+      priority: high
+    - subdomain: businesses.amcmep.in
+      purpose: business_directory_and_registered_business_search
+      priority: high
+    - subdomain: marketplace.amcmep.in
+      purpose: products_services_partner_managed_business_catalogs_and_offers
+      priority: high
+    - subdomain: shopping.amcmep.in
+      purpose: shopping_product_comparison_and_merchant_results
+      priority: medium
+    - subdomain: maps.amcmep.in
+      purpose: local_business_places_routes_and_location_search
+      priority: medium
+    - subdomain: news.amcmep.in
+      purpose: news_results_updates_and_publisher_feeds
+      priority: medium
+    - subdomain: images.amcmep.in
+      purpose: image_search_visual_discovery_and_reverse_image_entry
+      priority: medium
+    - subdomain: videos.amcmep.in
+      purpose: video_results_explainers_and_media_search
+      priority: medium
+  ai_and_knowledge:
+    - subdomain: ai.amcmep.in
+      purpose: AI_assistant_answers_summaries_and_follow_up_search
+      priority: high
+    - subdomain: translate.amcmep.in
+      purpose: translation_language_tools_and_pronunciation
+      priority: medium
+    - subdomain: scholar.amcmep.in
+      purpose: academic_research_papers_citations_and_documents
+      priority: low
+    - subdomain: finance.amcmep.in
+      purpose: business_finance_market_company_and_economic_search
+      priority: medium
+    - subdomain: weather.amcmep.in
+      purpose: weather_forecasts_alerts_and_location_weather
+      priority: low
+  accounts_and_business_tools:
+    - subdomain: accounts.amcmep.in
+      purpose: sign_in_profiles_security_and_preferences
+      priority: high
+    - subdomain: admin.amcmep.in
+      purpose: internal_platform_administration
+      priority: high
+    - subdomain: business.amcmep.in
+      purpose: business_owner_console_listing_management_and_leads
+      priority: high
+    - subdomain: provider.amcmep.in
+      purpose: provider_vendor_supplier_console
+      priority: high
+    - subdomain: clients.amcmep.in
+      purpose: client_profile_orders_saved_searches_and_preferences
+      priority: medium
+    - subdomain: analytics.amcmep.in
+      purpose: search_quality_business_leads_marketplace_and_usage_analytics
+      priority: medium
+  productivity_ecosystem:
+    - subdomain: mail.amcmep.in
+      purpose: email_inbox_threads_labels_and_AI_summaries
+      priority: low
+    - subdomain: drive.amcmep.in
+      purpose: cloud_files_uploads_sharing_previews_and_file_search
+      priority: low
+    - subdomain: docs.amcmep.in
+      purpose: document_editor_templates_and_collaboration
+      priority: low
+    - subdomain: sheets.amcmep.in
+      purpose: spreadsheets_tables_formulas_and_business_data
+      priority: low
+    - subdomain: slides.amcmep.in
+      purpose: presentations_templates_and_export
+      priority: low
+    - subdomain: calendar.amcmep.in
+      purpose: events_meetings_booking_and_reminders
+      priority: low
+    - subdomain: keep.amcmep.in
+      purpose: notes_lists_tasks_and_reminders
+      priority: low
+  developer_and_platform:
+    - subdomain: cloud.amcmep.in
+      purpose: cloud_console_databases_storage_compute_and_deployments
+      priority: low
+    - subdomain: developers.amcmep.in
+      purpose: developer_docs_API_keys_SDKs_and_integration_guides
+      priority: medium
+    - subdomain: studio.amcmep.in
+      purpose: web_studio_project_builder_and_deployment_workspace
+      priority: low
+    - subdomain: api.amcmep.in
+      purpose: public_and_internal_API_gateway
+      priority: high
+    - subdomain: status.amcmep.in
+      purpose: service_health_incidents_and_uptime
+      priority: medium
+    - subdomain: support.amcmep.in
+      purpose: help_center_tickets_contact_and_user_support
+      priority: medium
+
+search_verticals:
+  all:
+    label: All
+    purpose: blended_results_from_web_businesses_marketplace_and_content
+  web:
+    label: Search
+    purpose: normal_web_search_results
+  businesses:
+    label: Businesses
+    purpose: administrator_business_profiles_and_linked_websites
+  marketplace:
+    label: Marketplace
+    purpose: administrator_businesses_partner_managed_products_services_suppliers_and_offers
+  images:
+    label: Images
+    purpose: visual_search_and_image_results
+  videos:
+    label: Videos
+    purpose: video_results_and_transcripts
+  news:
+    label: News
+    purpose: freshness_first_updates
+  maps:
+    label: Maps
+    purpose: places_routes_local_businesses_and_location_results
+  shopping:
+    label: Shopping
+    purpose: product_search_and_price_or_merchant_comparison
+  scholar:
+    label: Scholar
+    purpose: academic_and_research_documents
+  finance:
+    label: Finance
+    purpose: company_market_and_business_finance_intelligence
+
+business_and_marketplace_result_requirements:
+  business_card:
+    fields:
+      - business_name
+      - category
+      - short_description
+      - location_or_service_area
+      - website_url_optional
+      - amcmep_profile_url
+      - verified_status
+      - contact_or_enquiry_action
+      - marketplace_products_count_optional
+  provider_card:
+    fields:
+      - provider_name
+      - linked_administrator_business_id
+      - linked_business_name
+      - service_or_product_category
+      - catalog_preview
+      - rating_or_trust_signal_optional
+      - enquiry_action
+      - website_or_profile_url
+  marketplace_item_card:
+    fields:
+      - title
+      - provider_or_business_name
+      - category
+      - price_or_quote_label_optional
+      - availability_optional
+      - image_optional
+      - enquiry_or_view_action
+
+implementation_priorities:
+  phase_1_rebrand_and_restore_search_home:
+    - replace_all_public_xeqra_xerqa_branding_with_AMCMEP_or_amcmep_in
+    - keep_existing_functions_and_routes_working
+    - update_metadata_fallback_results_local_storage_keys_and_docs
+    - make_homepage_search_first_and_compact
+    - add_Search_Businesses_Marketplace_modes_to_homepage
+  phase_2_appwrite_business_marketplace_search:
+    - map_administrators_collection_to_business_results
+    - map_providers_collection_as_partners_attached_to_administrator_businesses
+    - marketplace_items_must_resolve_to_a_businessId_and_optional_providerId
+    - keep_clients_as_normal_user_profiles
+    - add_business_and_marketplace_result_shapes
+    - show_linked_websites_when_present
+  phase_3_subdomain_routing:
+    - support_service_specific_subdomain_strategy
+    - route_search_modes_by_subdomain_or_query_param
+    - protect_admin_business_provider_consoles_with_auth
+  phase_4_intelligence:
+    - autocomplete
+    - spelling_correction
+    - AI_overview_with_citations
+    - business_entity_matching
+    - location_and_category_understanding
+    - recommendations_for_related_businesses_and_marketplace_items
+
+quality_requirements:
+  design:
+    - professional_search_engine_feel
+    - compact_first_viewport
+    - responsive_mobile_and_desktop
+    - no_text_overlap
+    - no_long_marketing_page
+  accessibility:
+    - keyboard_navigable_search
+    - aria_labels_for_icon_buttons
+    - visible_focus_states
+    - sufficient_contrast
+  performance:
+    - fast_homepage_load
+    - server_render_initial_results
+    - avoid_unnecessary_client_bundle_growth
+  privacy_and_security:
+    - do_not_expose_internal_Appwrite_language_in_public_UI
+    - protect_admin_and_provider_console_routes
+    - minimize_query_log_personal_data
+    - allow_user_history_opt_out_later
+
+acceptance_criteria:
+  - homepage_is_search_engine_style_not_long_website
+  - public_branding_says_AMCMEP_or_amcmep_in_only
+  - search_businesses_and_marketplace_modes_are_visible_on_homepage
+  - existing_side_nav_services_remain_available
+  - Appwrite_project_database_and_collection_ids_are_documented
+  - fallback_results_use_amcmep_in_domains
+  - build_and_lint_pass_after_implementation

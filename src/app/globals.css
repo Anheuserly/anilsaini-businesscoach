@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9fc;
+  --foreground: #142033;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a,
+button,
+select {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .app-bg-layer {
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 28%),
+      linear-gradient(315deg, rgba(8, 145, 178, 0.07), transparent 28%),
+      linear-gradient(180deg, #ffffff 0%, var(--app-bg) 55%, #eef5ff 100%);
+  }
+
+  .app-glow-layer {
+    display: none;
+  }
+
+  .app-grid-layer {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--app-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--app-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.5;
+  }
+
+  .amcmep-brand-text {
+    color: var(--app-fg);
+    background-image: linear-gradient(135deg, var(--app-fg), var(--app-accent), var(--app-accent-2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+  color: white;
+}
