@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "opennextjs-cloudflare build",
     "build:next": "next build",
+    "verify:cloudflare": "node scripts/verify-cloudflare-config.mjs",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "start": "next start",

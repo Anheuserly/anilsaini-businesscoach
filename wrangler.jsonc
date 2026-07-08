@@ -9,7 +9,7 @@
     "binding": "ASSETS"
   },
   "build": {
-    "command": "test -f .open-next/worker.js || npm run build"
+    "command": "npm run verify:cloudflare && (test -f .open-next/worker.js || npm run build)"
   },
   "services": [
     {
